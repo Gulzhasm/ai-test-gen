@@ -1,0 +1,75 @@
+# Sample project configuration — fictional web application (SampleWeb).
+# Shows how a web app differs from a desktop one: users sign in and out,
+# nothing is installed, and no drawing objects are set up.
+
+project_id: sample-web
+
+source_platform: ado
+target_platform: ado
+
+application:
+  name: SampleWeb
+  description: >
+    Fictional multi-tenant records portal: users search, view and edit
+    establishment records. Deleted records are soft-deleted and hidden from
+    default search results.
+  type: web
+
+  base_url: ""
+
+  prereq_template: "Pre-req: Non-production {app_name} environment. <Role name>: <definition of each role and data item this test uses>."
+  launch_step: "Sign in as the <Role name from the Pre-req>."
+  launch_expected: "The user is signed in."
+
+  create_file_step: ""
+  create_file_expected: ""
+  setup_step_policy: never
+
+  object_setup_steps: []
+
+  close_step: "Sign out of {app_name}."
+
+  ui_surfaces:
+    - Sign In Page
+    - Main Menu
+    - Search Page
+    - Results Grid
+    - Record Details Page
+
+  entry_point_mappings:
+    search: Search Page
+    result: Results Grid
+    detail: Record Details Page
+
+  # One accessibility test is generated per platform entry.
+  platforms:
+    - Chrome (Windows 11)
+
+ado:
+  organization: your-org
+  project: YourProject
+  area_path: "YourProject\\QA Team"
+  assigned_to: qa.engineer@example.com
+  default_state: Design
+  test_suite_pattern: "{story_id} : {story_name}"
+  qa_prep_pattern: "Story {story_id}: QA Prep"
+
+rules:
+  forbidden_words:
+    - "or / OR"
+    - "if available"
+    - "if supported"
+  forbidden_area_terms:
+    - Functionality
+    - General
+    - System
+  allowed_areas:
+    - Sign In Page
+    - Main Menu
+    - Search Page
+    - Results Grid
+    - Record Details Page
+
+output_dir: output
+llm_enabled: false
+judge_enabled: false

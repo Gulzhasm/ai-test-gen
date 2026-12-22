@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+db/
+.venv
+.pytest_cache
+.cache
+
+# Output files
+output/*.csv
+output/*.txt
+output/*.json
+!output/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.txt
+!requirements.txt
+!README*.txt
+
+# Temporary files
+*.tmp
+*.bak
+*_result.txt
+*_update*.txt
+final_*.txt
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# MCP config (contains local paths)
+.mcp.json
+
+# Claude settings (local)
+.claude/
+venv310/
+notes/
+posts/
+career/
+
+# Screenshots
+Screenshot*.png
+*.screenshot.png
+
+# Real project configs contain client ADO org/project — keep local only
+projects/configs/*.yaml
+!projects/configs/example-jira-testrail.yaml
+!projects/configs/sample-cad.yaml
+!projects/configs/sample-web.yaml
+!projects/configs/gap-trader.yaml
+
+# Client knowledge-base documents — keep local only
+docs/*_KB/
